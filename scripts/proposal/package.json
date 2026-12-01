@@ -1,0 +1,9 @@
+{
+  "name": "home-theatre-proposal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds the dark-theme home-theatre proposal .docx from JSON",
+  "main": "build_proposal.js",
+  "license": "MIT",
+  "dependencies": { "docx": "^9.0.0" }
+}

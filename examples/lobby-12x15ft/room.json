@@ -1,0 +1,19 @@
+{
+  "_comment": "Room shell for ht_blender.build_room(). Metres; x west->east, y south->north, screen on the north wall. South side is an open railing over a stairwell.",
+  "length": 4.572,
+  "width": 3.658,
+  "height": 3.048,
+  "wall_t": 0.15,
+  "cove": { "band": 0.45, "drop": 0.30 },
+  "open_sides": ["S"],
+  "openings": [
+    { "wall": "W", "from": 2.75, "to": 3.658, "z0": 0.0, "z1": 3.0, "_what": "up-staircase opening (curtain 2)" },
+    { "wall": "W", "from": 0.98, "to": 1.83, "z0": 0.0, "z1": 2.13, "_what": "door B" },
+    { "wall": "W", "from": 1.92, "to": 2.70, "z0": 0.0, "z1": 2.13, "_what": "door A" },
+    { "wall": "E", "from": 1.12, "to": 1.94, "z0": 0.0, "z1": 2.13, "_what": "bedroom door C" },
+    { "wall": "E", "from": 0.12, "to": 0.82, "z0": 0.0, "z1": 2.13, "_what": "narrow door D" }
+  ],
+  "listener": [2.45, 1.0, 1.1],
+  "screen": { "diag_in": 100, "bottom_z": 0.85, "centre_x": 2.56 },
+  "seats": { "middle": [2.45, 1.0], "east": [3.3, 1.0], "corner": [1.45, 1.0], "return": [1.45, 1.9] }
+}
