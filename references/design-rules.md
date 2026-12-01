@@ -93,6 +93,12 @@ below follow Dolby's speaker setup guide [2].
 | Top front / top rear | 30-55 deg elevation, in front of / behind the seat |
 | Top middle (x.x.2) | 65-100 deg elevation (near overhead) |
 
+Height speakers sit roughly in line with the front L/R (same width), and their
+elevations are read in **side view** (the front-back vertical plane through the
+seat), as in Dolby's layout drawings [2]. `av_calc.py speakers` reports this as
+`dolby_elevation` (0-180) plus the true diagonal `elevation`, and checks
+the in-line width when front speakers are given.
+
 - LCR and surrounds roughly equidistant from the listener ("triangles") [1]; the
   AVR's distance settings correct small differences.
 - Fronts: tweeters at seated ear height, aimed at the main seat. Surrounds
@@ -128,6 +134,9 @@ below follow Dolby's speaker setup guide [2].
   pre-outs.
 - Power class by room area (Dolby): < 19 m2 50-100 W/ch; 19-46.5 m2 80-150 W/ch;
   > 46.5 m2 100-150 W/ch minimum [1]. This is a first guess only (`av_calc.py amp`).
+- Compare amplifiers on the 2-channel-driven rating at the speaker's impedance
+  (e.g. 6 ohm, 20 Hz-20 kHz). Low impedance dips and high phase angles need
+  current reserves that the sizing below doesn't model.
 - Size properly with `av_calc.py spl`: speaker sensitivity, seat distance, target
   peak level (film reference is 105 dB peaks per channel; most homes are happy
   5-10 dB lower) and 3 dB headroom. Each +3 dB needs double the power; each -3 dB
@@ -152,7 +161,7 @@ below follow Dolby's speaker setup guide [2].
 - Bass traps go in corners and wall-ceiling junctions; check they're physically
   possible (open sides, doors, stair openings remove corners).
 - Target RT60 ~0.2-0.4 s at 500 Hz-1 kHz (`av_calc.py rt60` gives all octave
-  bands). Bass decay below ~200 Hz is modal - fix it with sub placement, traps and
+  bands, Sabine and Eyring; trust Eyring in heavily treated rooms). Bass decay below ~200 Hz is modal - fix it with sub placement, traps and
   EQ, not by adding thin panels.
 - Acoustic curtains absorb echo and block light; they do **not** isolate sound
   from neighbours - door seals and mass do that.

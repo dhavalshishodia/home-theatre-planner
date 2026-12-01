@@ -117,7 +117,7 @@ def daylight_lumens(ambient_lux, width_m, height_m, contrast_target=4.0, efficie
     return ambient_lux * contrast_target * width_m * height_m / (efficiency * gain)
 
 # ---------------------------------------------------------------- speakers
-# Typical placement ranges (degrees). Elevation uses the 0-180 deg convention:
+# Typical placement ranges (degrees). Height ranges use side-view elevation, 0-180:
 # 0 = ear level in front, 90 = straight overhead, 180 = ear level behind.
 ROLES = {
     "front":          {"azimuth": (22, 30)},
@@ -130,12 +130,19 @@ ROLES = {
     "top_rear":       {"elevation": (125, 150)},
 }
 
-def speaker_angles(listener, speakers, front_axis=(0, 1)):
+def speaker_angles(listener, speakers, front_axis=(0, 1), align_tol_m=0.35):
     """
     listener: [x,y,z] at ear height; front_axis: unit vector towards the screen.
     speakers: {name: [x,y,z]} or {name: {"pos": [x,y,z], "role": "top_front"}}.
     Returns azimuth (0-180, left/right folded), raw elevation (-90..90),
-    dolby_elevation (0-180 over the top), distance, and a pass/fail check per role.
+    dolby_elevation (0-180 over the top), distance, lateral offset and a pass/fail
+    check per role. `elevation` is the true angle above the ear plane along the
+    (diagonal) line to the speaker; `dolby_elevation` is the side-view angle
+    (front-back vertical plane, 0-180) used for the height-speaker role checks,
+    matching Dolby's layout drawings where height speakers sit in line with the
+    front L/R. For a speaker straight ahead or behind the two are equal.
+    With "front" speakers present, height speakers are also checked for being in
+    line with them (lateral offset within align_tol_m).
     """
     lx, ly, lz = _vec("listener", listener, 3); fx, fy = _vec("front_axis", front_axis, 2)
     n = math.hypot(fx, fy)
@@ -150,8 +157,11 @@ def speaker_angles(listener, speakers, front_axis=(0, 1)):
         if dist == 0: raise ValueError(f"{name} is at the listener position")
         fwd = dx * fx + dy * fy; side = dx * fy - dy * fx
         az = math.degrees(math.atan2(abs(side), fwd))
-        el = math.degrees(math.atan2(dz, horiz))
-        dolby_el = el if fwd >= 0 else 180 - el
+        el = math.degrees(math.atan2(dz, horiz))            # true elevation above the ear plane
+        dolby_el = math.degrees(math.atan2(dz, fwd)) if dz >= 0 else (el if fwd >= 0 else 180 - el)
+        # side-view elevation: angle in the front-back vertical plane, 0 = front, 90 = overhead,
+        # 180 = behind. Dolby's layout drawings place height speakers in line with the front L/R
+        # and give elevations in side view, so the lateral offset is ignored for role checks.
         r = {"azimuth": round(az, 1), "elevation": round(el, 1), "dolby_elevation": round(dolby_el, 1),
              "distance": round(dist, 2), "side": "left" if side > 0 else ("right" if side < 0 else "centre")}
         if role:
@@ -161,7 +171,17 @@ def speaker_angles(listener, speakers, front_axis=(0, 1)):
                 v = r["azimuth"] if k == "azimuth" else r["dolby_elevation"]
                 checks[k] = {"value": v, "range": [lo, hi], "ok": lo <= v <= hi}
             r["role"] = role; r["checks"] = checks
+        r["lateral_offset_m"] = round(abs(side), 2)
         out[name] = r
+    # Height speakers should sit roughly in line with the front L/R (same lateral
+    # offset from the listener axis); flag any more than align_tol_m off.
+    fronts = [v["lateral_offset_m"] for v in out.values() if v.get("role") == "front"]
+    if fronts:
+        ref = sum(fronts) / len(fronts)
+        for v in out.values():
+            if v.get("role", "").startswith("top_"):
+                v["checks"]["in_line_with_fronts"] = {"value": v["lateral_offset_m"], "range": [round(ref - align_tol_m, 2), round(ref + align_tol_m, 2)],
+                                                     "ok": abs(v["lateral_offset_m"] - ref) <= align_tol_m}
     return out
 
 def toe_in(speaker_xy, listener_xy):
@@ -277,6 +297,15 @@ ABSORPTION = {
     "open_stairwell":               [1.00, 1.00, 1.00, 1.00, 1.00, 1.00],
 }
 
+def rt60_eyring(volume_m3, surfaces):
+    """Eyring-Norris RT60 per band; better than Sabine when mean absorption is high (> ~0.2)."""
+    V = _pos("volume", volume_m3); S = sum(_pos(f"area of {m}", a) for m, a in surfaces)
+    _, A = rt60(V, surfaces); out = {}
+    for b in BANDS:
+        abar = min(A[b] / S, 0.99)
+        out[b] = 0.161 * V / (-S * math.log(1 - abar))
+    return out, {b: A[b] / S for b in BANDS}
+
 def rt60(volume_m3, surfaces):
     """surfaces: [[material, area_m2], ...]. Returns {band: seconds}, {band: sabins}."""
     V = _pos("volume", volume_m3)
@@ -338,7 +367,10 @@ def rp22_check(level, spl_screen=None, spl_other=None, bass_hz=None, speakers=No
         out[name] = {"value": val, "limit": lim, "ok": (val >= lim) if ge else (val <= lim)}
     chk("screen_spl_db", spl_screen, s_min); chk("other_spl_db", spl_other, o_min)
     chk("bass_minus3db_hz", bass_hz, b_max, ge=False); chk("speakers", speakers, n_min); chk("wall_gap_m", wall_gap, g_min)
-    return {"level": level, "checks": out, "meets_given": all(v["ok"] for v in out.values()) if out else None}
+    return {"level": level, "checks": out,
+            "passes_checked_items": all(v["ok"] for v in out.values()) if out else None,
+            "note": "Partial check of the Appendix A items given here only - not a full RP22 compliance assessment "
+                    "(noise floor, seat-to-seat variance, reflections and measurement are not covered)."}
 
 # ---------------------------------------------------------------- amp (coarse) / seats
 def amp_power(area_m2):
@@ -416,6 +448,9 @@ def main(argv=None):
             wn, eff = power_for_spl(a.sens, a.target, a.distance, a.headroom, a.room_gain, a.impedance)
             out = {"effective_sensitivity_db": eff, "watts_needed": round(wn, 1), "verdict": spl_verdict(wn, a.amp_w)}
             if a.amp_w: out["peak_spl_with_amp_db"] = round(spl_at_seat(eff, a.amp_w, a.distance, a.room_gain), 1)
+            out["amp_note"] = ("Use the amplifier's 2-channel-driven rating at the speaker's impedance (e.g. 6 ohm, 20 Hz-20 kHz), "
+                               "not a 1-channel or 1 kHz figure. All-channels-driven output is lower, and difficult loads "
+                               "(low impedance dips, high phase angles) need current reserves this sizing does not model.")
         elif a.cmd == "rows":
             _, h = screen_dims(a.diag, asp); out = row_risers(a.bottom, h, a.rows, a.eye, a.clear)
         elif a.cmd == "modes":
@@ -426,8 +461,12 @@ def main(argv=None):
         elif a.cmd == "subs":
             out = sub_layouts(a.L, a.W, a.seat, a.n)
         elif a.cmd == "rt60":
-            d = _load(a.json_file); t, A = rt60(d["volume"], d["surfaces"])
-            out = {"rt60_s": {str(k): round(v, 2) for k, v in t.items()}, "sabins": {str(k): round(v, 1) for k, v in A.items()},
+            d = _load(a.json_file); t, A = rt60(d["volume"], d["surfaces"]); te, ab = rt60_eyring(d["volume"], d["surfaces"])
+            diff = max(abs(t[b] - te[b]) / t[b] for b in BANDS)
+            out = {"rt60_s": {str(k): round(v, 2) for k, v in t.items()}, "rt60_eyring_s": {str(k): round(v, 2) for k, v in te.items()},
+                   "mean_absorption": {str(k): round(v, 2) for k, v in ab.items()}, "sabins": {str(k): round(v, 1) for k, v in A.items()},
+                   "method_note": ("Sabine and Eyring differ by up to %d%%: absorption is high, trust Eyring." % round(diff * 100)) if diff > 0.15
+                                  else "Sabine and Eyring agree within 15%. List every surface (walls, ceiling, floor, openings) so Eyring's area is right.",
                    "verdict_500_1k": rt60_verdict((t[500] + t[1000]) / 2),
                    "note": "Below ~200 Hz small rooms are dominated by modes; treat the 125 Hz figure as indicative only."}
         elif a.cmd == "hdmi":

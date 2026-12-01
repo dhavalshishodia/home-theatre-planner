@@ -12,7 +12,7 @@ proposal document.
   whether you want Blender renders and documents.
 - **Calculations** (`scripts/av_calc.py`): viewing angle, throw ratio, lens
   offset with asymmetric shift ranges (both maker conventions), on-screen
-  brightness, daylight lumens, speaker azimuth and 0-180 deg elevation with
+  brightness, daylight lumens, speaker azimuth and 0-180 deg side-view elevation with
   per-role checks, SPL-based amplifier sizing, multi-row riser heights, room
   modes, 1/2/4-sub layouts, octave-band RT60, HDMI bandwidth, CEDIA/CTA-RP22
   level check, seat checks.
@@ -55,6 +55,8 @@ evals/test_prompts.md        prompts to re-test the skill
 ```
 
 ## Install
+- **Download**: versioned zips are on the tags page -
+  [v2.0.0](https://github.com/dhavalshishodia/home-theatre-planner/archive/refs/tags/v2.0.0.zip).
 - **Claude Code**: copy or clone this folder into `~/.claude/skills/home-theatre-planner/`.
 - **Claude apps**: zip the folder and upload it as a skill.
 

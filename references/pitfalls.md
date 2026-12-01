@@ -65,7 +65,9 @@ Each one is a check to run on every project.
     (`--range MIN MAX` or `--shift-up/--shift-down`), not +/- one number.
 24. **Elevation past overhead.** Height speakers behind the listener have elevations
     above 90 deg in Dolby's convention (0 = front, 90 = overhead, 180 = behind).
-    A "45 deg" top-rear means 135 deg; `av_calc.py speakers` reports both.
+    A "45 deg" top-rear means 135 deg. Read height angles in side view: an
+    in-line speaker 1.2 m to the side looks "low" along the diagonal but is at
+    the right side-view angle. `av_calc.py speakers` reports both.
 25. **Amplifier sized by room area only.** An 86 dB speaker at 2.7 m needs over
     1 kW for 105 dB reference peaks (with 3 dB headroom); at 95 dB it needs ~115 W. Run
     `av_calc.py spl` with the real sensitivity and listening level.

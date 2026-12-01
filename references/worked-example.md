@@ -45,8 +45,10 @@ Totals (computed by the proposal script): Top INR 4.68-4.88 L (cost) / 5.91-6.42
 - Mira Pro UST: centre speaker could not go below the screen (beam) -> above the
   screen, tilted 26 deg; the 73 cm BlendKit console was scaled to 48 cm so the image
   didn't rise into it.
-- Top-tier height speakers: top-rears fit in the south cove band at 47-51 deg
-  elevation; top-fronts landed on bare slab -> needs a false ceiling or move into the
+- Top-tier height speakers: top-rears fit in the south cove band (47-51 deg true
+  elevation) but, read in side view, they sit at ~114 deg - only 0.7 m behind the
+  seat, steeper than the 125-150 deg range. The stairwell railing stops them going
+  further back; accepted as a compromise and flagged. Top-fronts landed on bare slab -> needs a false ceiling or move into the
   north cove band (~31 deg).
 - Rear surrounds on stands: the west stand blocked the only walkway, then sat 35 cm
   from the top step of the down-stair -> flagged; weighted/fixed stand or cabinet top.

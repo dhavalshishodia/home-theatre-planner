@@ -38,6 +38,9 @@ Other RP22 points used in this skill:
 ## How to use it
 - Most living rooms and lobbies are Level 1 projects. Say so plainly - it is the
   honest target and still a large step up from a TV's speakers.
+- `av_calc.py rp22` checks only the items you give it - it is a partial check,
+  not a compliance assessment (noise floor, seat-to-seat variance, reflections
+  and measurement are not covered).
 - `av_calc.py rp22 --level 1 --spl-screen <dB> --spl-other <dB> --bass-hz <Hz>
   --speakers <n> --wall-gap <m>` checks a design against a level.
 - SPL figures include amplifier headroom; get them from `av_calc.py spl` with the
