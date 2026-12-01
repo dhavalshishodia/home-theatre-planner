@@ -1,115 +1,428 @@
 {
-  "kicker": "Home Theatre System",
-  "title": "Upper-floor Lobby, 12 × 15 ft",
-  "subtitle": "Three tiers, each with a core setup and optional upgrades.",
-  "footer": "Home Theatre System · Worked example",
-  "currency": { "symbol": "₹", "grouping": "indian" },
-  "page": "A4",
-  "pricesCheckedOn": "1 December 2026",
-  "tiers": [
+ "kicker": "Home Theatre System",
+ "title": "Upper-floor Lobby, 12 × 15 ft",
+ "subtitle": "Three tiers, each with a core setup and optional upgrades.",
+ "footer": "Home Theatre System · Worked example",
+ "currency": {
+  "symbol": "₹",
+  "grouping": "indian"
+ },
+ "page": "A4",
+ "pricesCheckedOn": "1 December 2026",
+ "tiers": [
+  {
+   "name": "The Top Tier",
+   "core": [
     {
-      "name": "The Top Tier",
-      "core": [
-        { "category": "Projector", "product": "XGIMI Mira Pro (UST)", "price": 249800 },
-        { "category": "Screen", "product": "Elite Aeon CineGrey", "price": [30000, 50000] },
-        { "category": "Audio", "product": "Sony Bravia Theatre Quad (HT-A9M2)", "price": 187800 }
-      ],
-      "upgrades": [
-        { "replaces": "Screen", "product": "Elite AR100H-CLR3 Aeon CLR 3", "price": [99000, 150000], "note": "ALR screen for daytime viewing" },
-        { "replaces": "Audio", "groupName": "Speaker system", "product": "AV Receiver: Denon AVC-X3800H", "price": 92250 },
-        { "replaces": "Audio", "groupName": "Speaker system", "product": "Front L/R: Polk MXT15 bookshelf (pair)", "price": 26000 },
-        { "replaces": "Audio", "groupName": "Speaker system", "product": "Centre: Polk MXT30", "price": 22000 },
-        { "replaces": "Audio", "groupName": "Speaker system", "product": "Rear surrounds: Polk MXT15 (pair)", "price": 26000, "note": "Speaker stands needed" },
-        { "replaces": "Audio", "groupName": "Speaker system", "product": "Ceiling: JBL Arena 6IC (×4)", "price": 33600 },
-        { "replaces": "Audio", "groupName": "Speaker system", "product": "Subwoofer: BIC America F-12", "price": 42000 }
-      ],
-      "experienceNote": "Mira Pro + Aeon CLR 3 + speaker system",
-      "costNote": "Mira Pro + Aeon CineGrey + Sony Theatre Quad",
-      "renders": ["renders/tier1_behind_sofa.png", "renders/tier1_front_left.png", "renders/tier1_se_corner.png"]
+     "category": "Projector",
+     "product": "XGIMI Mira Pro (UST)",
+     "price": 249800
     },
     {
-      "name": "The Mid Tier",
-      "core": [
-        { "category": "Projector", "product": "XGIMI Horizon 20", "price": 178800 },
-        { "category": "Screen", "product": "Elite Sable Frame B2 SB100WH2", "price": 33000 },
-        { "category": "Audio", "product": "Samsung HW-Q990H", "price": 95000 }
-      ],
-      "upgrades": [
-        { "replaces": "Projector", "product": "XGIMI Horizon 20 Max", "price": 240000, "note": "Brighter; only useful with daytime viewing" },
-        { "replaces": "Audio", "product": "Sony Bravia Theatre Quad (HT-A9M2)", "price": 187800 }
-      ],
-      "experienceNote": "Horizon 20 Max + SB100WH2 + Sony Theatre Quad",
-      "costNote": "Horizon 20 + SB100WH2 + Samsung HW-Q990H",
-      "renders": ["renders/tier2_behind_sofa.png", "renders/tier2_front_left.png", "renders/tier2_se_corner.png"]
+     "category": "Screen",
+     "product": "Elite Aeon CineGrey",
+     "price": [
+      30000,
+      50000
+     ]
     },
     {
-      "name": "The Eco Tier",
-      "core": [
-        { "category": "Projector", "product": "BenQ TK710", "price": 160800 },
-        { "category": "Screen", "product": "Elite ER100WH1 CineWhite", "price": 42500 },
-        { "category": "Audio", "product": "Zebronics Juke Bar 11000", "price": 60000 },
-        { "category": "Streamer", "product": "Google TV Streamer (4K)", "price": 16000 }
-      ],
-      "upgrades": [
-        { "replaces": "Audio", "product": "Samsung HW-Q990H", "price": 95000 }
-      ],
-      "experienceNote": "TK710 + ER100WH1 + Samsung HW-Q990H + streamer",
-      "costNote": "TK710 + ER100WH1 + Zebronics Juke Bar 11000 + streamer",
-      "renders": ["renders/tier3_behind_sofa.png", "renders/tier3_front_left.png", "renders/tier3_se_corner.png"]
+     "category": "Audio",
+     "product": "Sony Bravia Theatre Quad (HT-A9M2)",
+     "price": 187800
     }
-  ],
-  "tvRoute": {
-    "intro": "A TV replaces the projector and screen; each tier keeps its core audio.",
-    "dropStreamer": true,
-    "tvs": [
-      { "name": "Hisense 100U7Q", "size": "100\"", "price": 246890,
-        "pros": "Biggest screen for the least money; the 100\" uses the better Mini-LED Pro panel (600+ dimming zones); 165 Hz.",
-        "cons": "VIDAA OS has a narrower app choice than Google TV; picture processing a step behind Sony." },
-      { "name": "TCL C7L", "size": "98\"", "price": 399999,
-        "pros": "Google TV; SQD-Mini LED backlight; near-100\" size.",
-        "cons": "No independent review of the Indian unit yet; ₹1.5 lakh more than the Hisense for an unproven gain." },
-      { "name": "Sony Bravia 5", "model": "K-98XR55A", "size": "98\"", "price": 479900,
-        "pros": "Sony picture processing; Google TV; Studio Calibrated modes for Netflix and Prime Video.",
-        "cons": "2025 Mini-LED, not Sony's newer RGB backlight; nearly double the Hisense; heavy at 69 kg." },
-      { "name": "Sony Bravia 7 II", "model": "K-75XR70M2", "size": "75\"", "price": 451490,
-        "pros": "Best picture of the four: True RGB Mini-LED, very bright HDR, excellent in a dark room.",
-        "cons": "75\" is small for a 2.7 m seat (about 34° of view, against about 44° at 100\"); highest price per inch." }
-    ],
-    "verdicts": {
-      "The Top Tier": [
-        "Biggest screen with the best audio for the money; but a non-Sony TV loses the Sony TV-and-speaker pairing features.",
-        "Google TV at 98\"; but ₹1.5 lakh over the Hisense pairing for an unproven picture gain.",
-        "Best-matched pair: Sony TV and Sony audio work together as one system; but the most expensive combination.",
-        "Best picture and full Sony pairing; but 75\" undersells the room at this budget."
-      ],
-      "The Mid Tier": [
-        "Best value overall: 100\" and true 11.1.4 audio for ₹3.4 lakh; VIDAA is the only compromise.",
-        "Google TV with a flagship soundbar; but about ₹1.5 lakh more than the Hisense pairing.",
-        "Strong all-rounder with Sony processing; Samsung's TV-sync features (Q-Symphony) need a Samsung TV.",
-        "Excellent picture and sound in a compact package; but too small for the seating distance."
-      ],
-      "The Eco Tier": [
-        "Lowest-cost way to a 100\" screen; audio is the weak link.",
-        "Unbalanced: a ₹4 lakh TV held back by an entry-level soundbar.",
-        "Unbalanced: better spent on audio.",
-        "Unbalanced and undersized; the poorest value of the twelve."
-      ]
+   ],
+   "upgrades": [
+    {
+     "replaces": "Screen",
+     "product": "Elite AR100H-CLR3 Aeon CLR 3",
+     "price": [
+      99000,
+      150000
+     ],
+     "note": "ALR screen for daytime viewing"
     },
-    "recommended": [ { "tier": "The Mid Tier", "tv": "Hisense 100U7Q" }, { "tier": "The Top Tier", "tv": "Sony Bravia 5" } ],
-    "recommendedText": "Hisense 100U7Q + Samsung HW-Q990H for value · Sony Bravia 5 + Sony Theatre Quad for the best overall experience."
+    {
+     "replaces": "Audio",
+     "groupName": "Speaker system",
+     "product": "AV Receiver: Denon AVC-X3800H",
+     "price": 92250
+    },
+    {
+     "replaces": "Audio",
+     "groupName": "Speaker system",
+     "product": "Front L/R: Polk MXT15 bookshelf (pair)",
+     "price": 26000
+    },
+    {
+     "replaces": "Audio",
+     "groupName": "Speaker system",
+     "product": "Centre: Polk MXT30",
+     "price": 22000
+    },
+    {
+     "replaces": "Audio",
+     "groupName": "Speaker system",
+     "product": "Rear surrounds: Polk MXT15 (pair)",
+     "price": 26000,
+     "note": "Speaker stands needed"
+    },
+    {
+     "replaces": "Audio",
+     "groupName": "Speaker system",
+     "product": "Ceiling: JBL Arena 6IC (×4)",
+     "price": 33600
+    },
+    {
+     "replaces": "Audio",
+     "groupName": "Speaker system",
+     "product": "Subwoofer: BIC America F-12",
+     "price": 42000
+    }
+   ],
+   "experienceNote": "Mira Pro + Aeon CLR 3 + speaker system",
+   "costNote": "Mira Pro + Aeon CineGrey + Sony Theatre Quad",
+   "renders": [
+    "renders/tier1_behind_sofa.png",
+    "renders/tier1_front_left.png",
+    "renders/tier1_se_corner.png"
+   ]
   },
-  "global": {
-    "nonNegotiables": [
-      "Acoustic curtains – south side staircase and railing – dark colour",
-      "Acoustic curtains – west side staircase – dark colour",
-      "Carpeted floor",
-      "Surge protectors"
-    ],
-    "upgrades": [
-      { "category": "Audio", "product": "Corner bass traps", "price": "~₹8,000 – ₹15,000" },
-      { "category": "Audio", "product": "Acoustic panels / artwork", "price": "~₹8,000 – ₹15,000" },
-      { "category": "Immersion", "product": "Active LED theatre lighting", "price": "~₹20,000 – ₹30,000" },
-      { "category": "Immersion", "product": "Darken the north wall (painting)", "price": "~₹8,000" }
-    ]
+  {
+   "name": "The Mid Tier",
+   "core": [
+    {
+     "category": "Projector",
+     "product": "XGIMI Horizon 20",
+     "price": 178800
+    },
+    {
+     "category": "Screen",
+     "product": "Elite Sable Frame B2 SB100WH2",
+     "price": 33000
+    },
+    {
+     "category": "Audio",
+     "product": "Samsung HW-Q990H",
+     "price": 95000
+    }
+   ],
+   "upgrades": [
+    {
+     "replaces": "Projector",
+     "product": "XGIMI Horizon 20 Max",
+     "price": 240000,
+     "note": "Brighter; only useful with daytime viewing"
+    },
+    {
+     "replaces": "Audio",
+     "product": "Sony Bravia Theatre Quad (HT-A9M2)",
+     "price": 187800
+    }
+   ],
+   "experienceNote": "Horizon 20 Max + SB100WH2 + Sony Theatre Quad",
+   "costNote": "Horizon 20 + SB100WH2 + Samsung HW-Q990H",
+   "renders": [
+    "renders/tier2_behind_sofa.png",
+    "renders/tier2_front_left.png",
+    "renders/tier2_se_corner.png"
+   ]
+  },
+  {
+   "name": "The Eco Tier",
+   "core": [
+    {
+     "category": "Projector",
+     "product": "BenQ TK710",
+     "price": 160800
+    },
+    {
+     "category": "Screen",
+     "product": "Elite ER100WH1 CineWhite",
+     "price": 42500
+    },
+    {
+     "category": "Audio",
+     "product": "Zebronics Juke Bar 11000",
+     "price": 60000
+    },
+    {
+     "category": "Streamer",
+     "product": "Google TV Streamer (4K)",
+     "price": 16000
+    }
+   ],
+   "upgrades": [
+    {
+     "replaces": "Audio",
+     "product": "Samsung HW-Q990H",
+     "price": 95000
+    }
+   ],
+   "experienceNote": "TK710 + ER100WH1 + Samsung HW-Q990H + streamer",
+   "costNote": "TK710 + ER100WH1 + Zebronics Juke Bar 11000 + streamer",
+   "renders": [
+    "renders/tier3_behind_sofa.png",
+    "renders/tier3_front_left.png",
+    "renders/tier3_se_corner.png"
+   ]
   }
+ ],
+ "tvRoute": {
+  "intro": "A TV replaces the projector and screen; each tier keeps its core audio.",
+  "dropStreamer": true,
+  "tvs": [
+   {
+    "name": "Hisense 100U7Q",
+    "size": "100\"",
+    "price": 246890,
+    "pros": "Biggest screen for the least money; the 100\" uses the better Mini-LED Pro panel (600+ dimming zones); 165 Hz.",
+    "cons": "VIDAA OS has a narrower app choice than Google TV; picture processing a step behind Sony."
+   },
+   {
+    "name": "TCL C7L",
+    "size": "98\"",
+    "price": 399999,
+    "pros": "Google TV; SQD-Mini LED backlight; near-100\" size.",
+    "cons": "No independent review of the Indian unit yet; ₹1.5 lakh more than the Hisense for an unproven gain."
+   },
+   {
+    "name": "Sony Bravia 5",
+    "model": "K-98XR55A",
+    "size": "98\"",
+    "price": 479900,
+    "pros": "Sony picture processing; Google TV; Studio Calibrated modes for Netflix and Prime Video.",
+    "cons": "2025 Mini-LED, not Sony's newer RGB backlight; nearly double the Hisense; heavy at 69 kg."
+   },
+   {
+    "name": "Sony Bravia 7 II",
+    "model": "K-75XR70M2",
+    "size": "75\"",
+    "price": 451490,
+    "pros": "Best picture of the four: True RGB Mini-LED, very bright HDR, excellent in a dark room.",
+    "cons": "75\" is small for a 2.7 m seat (about 34° of view, against about 44° at 100\"); highest price per inch."
+   }
+  ],
+  "verdicts": {
+   "The Top Tier": [
+    "Biggest screen with the best audio for the money; but a non-Sony TV loses the Sony TV-and-speaker pairing features.",
+    "Google TV at 98\"; but ₹1.5 lakh over the Hisense pairing for an unproven picture gain.",
+    "Best-matched pair: Sony TV and Sony audio work together as one system; but the most expensive combination.",
+    "Best picture and full Sony pairing; but 75\" undersells the room at this budget."
+   ],
+   "The Mid Tier": [
+    "Best value overall: 100\" and true 11.1.4 audio for ₹3.4 lakh; VIDAA is the only compromise.",
+    "Google TV with a flagship soundbar; but about ₹1.5 lakh more than the Hisense pairing.",
+    "Strong all-rounder with Sony processing; Samsung's TV-sync features (Q-Symphony) need a Samsung TV.",
+    "Excellent picture and sound in a compact package; but too small for the seating distance."
+   ],
+   "The Eco Tier": [
+    "Lowest-cost way to a 100\" screen; audio is the weak link.",
+    "Unbalanced: a ₹4 lakh TV held back by an entry-level soundbar.",
+    "Unbalanced: better spent on audio.",
+    "Unbalanced and undersized; the poorest value of the twelve."
+   ]
+  },
+  "recommended": [
+   {
+    "tier": "The Mid Tier",
+    "tv": "Hisense 100U7Q"
+   },
+   {
+    "tier": "The Top Tier",
+    "tv": "Sony Bravia 5"
+   }
+  ],
+  "recommendedText": "Hisense 100U7Q + Samsung HW-Q990H for value · Sony Bravia 5 + Sony Theatre Quad for the best overall experience."
+ },
+ "global": {
+  "nonNegotiables": [
+   "Acoustic curtains – south side staircase and railing – dark colour",
+   "Acoustic curtains – west side staircase – dark colour",
+   "Carpeted floor",
+   "Surge protectors"
+  ],
+  "upgrades": [
+   {
+    "category": "Audio",
+    "product": "Corner bass traps",
+    "price": "~₹8,000 – ₹15,000"
+   },
+   {
+    "category": "Audio",
+    "product": "Acoustic panels / artwork",
+    "price": "~₹8,000 – ₹15,000"
+   },
+   {
+    "category": "Immersion",
+    "product": "Active LED theatre lighting",
+    "price": "~₹20,000 – ₹30,000"
+   },
+   {
+    "category": "Immersion",
+    "product": "Darken the north wall (painting)",
+    "price": "~₹8,000"
+   }
+  ]
+ },
+ "boq": {
+  "taxPct": 18,
+  "contingencyPct": 10,
+  "contingencyOn": "install",
+  "equipmentNote": "Equipment prices are retail and include GST. Installation rates are illustrative estimates - get local quotes.",
+  "items": [
+   {
+    "item": "Speaker cable, 14 AWG OFC",
+    "qty": 60,
+    "unit": "m",
+    "rate": [
+     60,
+     120
+    ],
+    "tiers": [
+     "The Top Tier"
+    ],
+    "route": "experience",
+    "note": "in conduit to all 9 speakers + sub"
+   },
+   {
+    "item": "Subwoofer cable (RCA)",
+    "qty": 1,
+    "unit": "",
+    "rate": [
+     1000,
+     2500
+    ],
+    "tiers": [
+     "The Top Tier"
+    ],
+    "route": "experience"
+   },
+   {
+    "item": "Conduit, chasing and making good",
+    "qty": 1,
+    "unit": "lot",
+    "rate": [
+     12000,
+     25000
+    ],
+    "tiers": [
+     "The Top Tier"
+    ],
+    "route": "experience",
+    "taxable": true
+   },
+   {
+    "item": "Wall brackets, front L/C/R",
+    "qty": 3,
+    "unit": "",
+    "rate": [
+     1200,
+     2500
+    ],
+    "tiers": [
+     "The Top Tier"
+    ],
+    "route": "experience"
+   },
+   {
+    "item": "Speaker stands, rear surrounds (pair)",
+    "qty": 1,
+    "unit": "pair",
+    "rate": [
+     6000,
+     12000
+    ],
+    "tiers": [
+     "The Top Tier"
+    ],
+    "route": "experience"
+   },
+   {
+    "item": "Ceiling cut-outs and back boxes",
+    "qty": 4,
+    "unit": "",
+    "rate": [
+     800,
+     1500
+    ],
+    "tiers": [
+     "The Top Tier"
+    ],
+    "route": "experience",
+    "taxable": true
+   },
+   {
+    "item": "Projector ceiling mount with drop pole",
+    "qty": 1,
+    "unit": "",
+    "rate": [
+     3000,
+     8000
+    ],
+    "tiers": [
+     "The Mid Tier",
+     "The Eco Tier"
+    ],
+    "note": "inverted; set lens height with the offset check"
+   },
+   {
+    "item": "HDMI cable, certified Ultra High Speed (fibre if > 5 m)",
+    "qty": 1,
+    "unit": "",
+    "rate": [
+     1500,
+     8000
+    ]
+   },
+   {
+    "item": "Power points with surge protection",
+    "qty": 2,
+    "unit": "",
+    "rate": [
+     1500,
+     3500
+    ],
+    "taxable": true
+   },
+   {
+    "item": "Screen mounting",
+    "qty": 1,
+    "unit": "",
+    "rate": [
+     1500,
+     3000
+    ],
+    "taxable": true
+   },
+   {
+    "item": "Installation and calibration labour",
+    "qty": 1,
+    "unit": "lot",
+    "rate": [
+     8000,
+     15000
+    ],
+    "tiers": [
+     "The Mid Tier",
+     "The Eco Tier"
+    ],
+    "taxable": true
+   },
+   {
+    "item": "Installation and calibration labour",
+    "qty": 1,
+    "unit": "lot",
+    "rate": [
+     15000,
+     30000
+    ],
+    "tiers": [
+     "The Top Tier"
+    ],
+    "taxable": true,
+    "note": "includes AVR room correction"
+   }
+  ]
+ }
 }

@@ -13,6 +13,8 @@ answered in the conversation.
 2. **Documents**: "Do you want a written proposal (Word/PDF) at the end?"
    - If yes, ask their theme preference (default: minimal dark) and page size
      (A4 / Letter).
+   - Also offer dimensioned floor/ceiling plans (for the installer) and a bill of
+     quantities with all-in totals (cabling, mounting, labour, tax, contingency).
 3. **Optional extras**: "Do you also want a step-by-step calibration guide for after
    installation, and a plain-language glossary for whoever reads the proposal?"
 
@@ -35,6 +37,12 @@ answered in the conversation.
 - Number of regular viewers; seating type and where it can go.
 - Who operates it (one remote? non-technical users?).
 - Existing kit to keep (AVR, speakers, consoles, streamers).
+- Sources and formats that matter: 4K120/VRR gaming, Dolby Vision, lossless Atmos
+  from discs or streaming - these decide HDMI and eARC requirements.
+- Loudness: "cinema loud" or "late-night living room"? Sets the SPL target for
+  amplifier sizing.
+- Will they measure after installation (measurement mic + REW), or rely on the
+  AVR's auto-calibration?
 
 ## D. Budget and region
 - Country / currency (sets retailers and number format, e.g. Indian lakh).

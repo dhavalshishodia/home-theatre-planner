@@ -13,8 +13,9 @@ do the maths and push back when something won't work.
 - Verify every spec and price from current sources before stating it (see
   `references/sourcing.md`). Date-stamp prices.
 - Do the geometry with `scripts/av_calc.py`, not in your head. Throw ratio, lens
-  offset, viewing angle, brightness, speaker angles, room modes and RT60 all have
-  sub-commands.
+  offset, viewing angle, brightness, speaker angles, SPL/amplifier power, riser
+  heights, room modes, sub layouts, RT60 and HDMI bandwidth all have sub-commands.
+  Run `python3 scripts/check_deps.py` once to see which optional tools are present.
 - Push back plainly when a choice is wrong for the room (too-small screen, ALR on the
   wrong projector, ceiling speakers on a slab, a stand in a walkway). Say why and
   offer the fix.
@@ -28,7 +29,8 @@ Run the questions in `references/intake.md`: room, use, viewers, light, budget t
 existing gear, constraints, delivery route - and **ask up front**:
 - Do they want a 3D model / renders in **Blender**? Is the Blender MCP already
   connected, or should they connect it? (If no, skip steps 5-6.)
-- Do they want **output documents** (proposal .docx/.pdf)? (If no, skip step 7.)
+- Do they want **output documents** (proposal .docx/.pdf, dimensioned floor and
+  ceiling plans, a bill of quantities)? (If no, skip step 7.)
 - Do they want a **post-install calibration guide** and a **glossary**? (Optional
   deliverables - ask, don't assume.)
 
@@ -36,8 +38,9 @@ If they share a video, photos or a sketch of the room, extract dimensions and
 features from them and ask about anything ambiguous before modelling.
 
 ### 2. Room analysis
-- Dimensions -> `av_calc.py modes` (bass resonances, seat nulls), `rt60` (echo),
-  `amp` (power class).
+- Dimensions -> `av_calc.py modes` (bass resonances, seat nulls), `subs` (1/2/4-sub
+  layouts), `rt60` (echo per octave band).
+- Two or more rows -> `av_calc.py rows` (riser height for clear sightlines).
 - Light ingress, foot traffic, sound leakage to other rooms, escape routes.
 - Screen wall, seating distance -> `av_calc.py view` (aim for 36-40 deg; Dolby's
   1.5 x diagonal distance is a conservative floor).
@@ -46,7 +49,12 @@ features from them and ask about anything ambiguous before modelling.
 ### 3. Design and shortlist
 Follow `references/design-rules.md` (screen, projector, speakers, Atmos, sub,
 acoustics, lighting, power) and run every pairing through
-`references/compatibility.md` before recommending it. Build 2-4 **budget tiers**,
+`references/compatibility.md` before recommending it. Size amplification with
+`av_calc.py spl` (speaker sensitivity, distance, target level), not by room area
+alone. Check every source -> display -> audio path with `references/signal-chain.md`
+(`av_calc.py hdmi` for bandwidth). Set HDR expectations with `references/hdr.md`. Name the performance level
+honestly with `references/standards.md` (`av_calc.py rp22`).
+Build 2-4 **budget tiers**,
 each with:
 - a **core setup** (Optimised for Cost), and
 - **upgrades** that replace specific core items (Optimised for Experience).
@@ -73,11 +81,16 @@ non-blocking queue.
 ### 7. Proposal document (only if requested)
 `references/proposal.md` + `scripts/proposal/build_proposal.js`. Fill a JSON
 (tiers, upgrades, renders, TV route, global recommendations); totals are computed.
-Export .docx and PDF; render pages to images and check them before sending.
+Add a `boq` block for cabling, mounting, labour, tax and contingency to get
+all-in totals per tier. Draw dimensioned plans with `scripts/draw_plans.py`
+(room JSON with a `layout` block). Export .docx and PDF; render pages to images
+and check them before sending.
 
 ### 8. Installation and handover
 `references/installation.md` (pre-wire, mounting, power, ventilation, fire safety,
-delivery). If they said yes in intake: `references/calibration.md` and
+delivery). After installation, measure: `references/measurement.md` (sub placement,
+REW, what EQ can and cannot fix) and `scripts/rew_import.py` to summarise exports.
+If they said yes in intake: `references/calibration.md` and
 `references/glossary.md`.
 
 ## Hard-won warnings (read `references/pitfalls.md` for the full list)
@@ -104,4 +117,6 @@ the finished proposal JSON. Read `references/worked-example.md` to see the whole
 process end to end, including the mistakes caught along the way.
 
 ## Tests
-`evals/test_prompts.md` has sample requests with what a good answer must contain.
+- `python3 -m unittest discover -s tests` - regression tests for the calculators,
+  REW reader, plans and proposal builder (pinned to the worked example's numbers).
+- `evals/test_prompts.md` - sample requests with what a good answer must contain.

@@ -14,7 +14,15 @@
  * Prices are a number or [min, max]; ranges propagate into the totals.
  * The TV route keeps each tier's core "Audio" item and swaps the TV in for
  * projector + screen (+ streamer if "dropStreamer" is true).
- * See proposal_example.json for every field.
+ * Optional "boq": installation bill of quantities and all-in totals per tier:
+ *   { "taxPct": 18, "contingencyPct": 10, "contingencyOn": "install" | "all",
+ *     "equipmentNote": "Equipment prices include GST",
+ *     "items": [ { "item", "qty", "unit", "rate", "taxable": true,
+ *                  "tiers": ["Tier name", ...]  (omit = all tiers),
+ *                  "route": "both" | "experience" | "cost", "note" } ] }
+ *   amount = qty x rate (rate may be [min, max]); tax applies to taxable lines;
+ *   contingency applies to install + tax (default) or to everything ("all").
+ * See examples/lobby-12x15ft/proposal.json for every field.
  */
 const fs = require('fs');
 const path = require('path');
@@ -195,8 +203,66 @@ if (P.global) {
   }
   if (g.upgrades) kids.push(label(P.upgradesLabel || 'QOS / QOL Improvements'), itemTable(g.upgrades));
 }
+
 kids.push(p(r(P.footnote || 'Totals exclude the global recommendations. “Optimised for Experience” applies the listed upgrades in place of the core items they replace.', { color: T.dim, size: 16, italics: true }), { before: 360 }));
 if (P.pricesCheckedOn) kids.push(p(r(`Prices checked on ${P.pricesCheckedOn}. Re-check before ordering.`, { color: T.dim, size: 16, italics: true }), { before: 60 }));
+
+// ---------------- BOQ / all-in ----------------
+function boqFor(b, tierName, route) {
+  const lines = (b.items || []).filter(x => (!x.tiers || x.tiers.includes(tierName)) && (!x.route || x.route === 'both' || x.route === route));
+  const amt = x => { const q = x.qty ?? 1; return [lo(x.rate) * q, hi(x.rate) * q]; };
+  let install = [0, 0], taxable = [0, 0];
+  lines.forEach(x => { install = add(install, amt(x)); if (x.taxable) taxable = add(taxable, amt(x)); });
+  const tp = (b.taxPct || 0) / 100, cp = (b.contingencyPct || 0) / 100;
+  const tax = [lo(taxable) * tp, hi(taxable) * tp];
+  return { lines, amt, install, tax, cp };
+}
+if (P.boq) {
+  const b = P.boq;
+  kids.push(eyebrow(b.kicker || 'Budget', true), h1(b.title || 'Installation & All-in Cost'),
+    sub(b.subtitle || 'Cabling, mounting and labour, with tax and a contingency, on top of the equipment totals.'));
+  // line items (all tiers, experience route, so every line appears once)
+  const cw = [Math.round(W * 0.46), Math.round(W * 0.12), Math.round(W * 0.20), W - Math.round(W * 0.46) - Math.round(W * 0.12) - Math.round(W * 0.20)];
+  const its = b.items || [];
+  const rows = [new TableRow({ tableHeader: true, children: [headCell('Item', cw[0]), headCell('Qty', cw[1], AlignmentType.RIGHT), headCell('Rate', cw[2], AlignmentType.RIGHT), headCell('Amount', cw[3], AlignmentType.RIGHT)] })];
+  its.forEach((x, i) => {
+    const last = i === its.length - 1, q = x.qty ?? 1;
+    const scope = [x.tiers ? x.tiers.join(', ') : null, x.route && x.route !== 'both' ? `${x.route} route` : null, x.taxable ? `+${b.taxPct}% tax` : null].filter(Boolean).join(' · ');
+    const k = [p(r(x.item, { size: 20 }))];
+    if (scope || x.note) k.push(p(r([scope, x.note].filter(Boolean).join(' · '), { size: 15, color: T.muted, italics: true }), { before: 20 }));
+    rows.push(new TableRow({ cantSplit: true, children: [
+      cell(k, cw[0], { last, pt: 45, pb: 45 }),
+      cell([p(r(`${q}${x.unit ? ' ' + x.unit : ''}`, { size: 19, color: T.muted }), { align: AlignmentType.RIGHT })], cw[1], { last, pt: 45, pb: 45 }),
+      cell([p(r(money(x.rate), { size: 19, color: T.muted }), { align: AlignmentType.RIGHT })], cw[2], { last, pt: 45, pb: 45 }),
+      cell([p(r(money([lo(x.rate) * q, hi(x.rate) * q]), { size: 20, bold: true }), { align: AlignmentType.RIGHT })], cw[3], { last, pt: 45, pb: 45 }),
+    ] }));
+  });
+  kids.push(label('Bill of quantities'), table(cw, rows));
+  // all-in summary
+  const cs = [Math.round(W * 0.24), Math.round(W * 0.195), Math.round(W * 0.195), Math.round(W * 0.16)]; cs.push(W - cs.reduce((a, c) => a + c, 0));
+  const srows = [new TableRow({ tableHeader: true, children: [headCell('Tier · route', cs[0]), headCell('Equipment', cs[1], AlignmentType.RIGHT), headCell('Install + tax', cs[2], AlignmentType.RIGHT), headCell('Conting.', cs[3], AlignmentType.RIGHT), headCell('All-in', cs[4], AlignmentType.RIGHT)] })];
+  P.tiers.forEach((t, ti) => {
+    const { cost, exp } = tierTotals(t);
+    [['experience', exp], ['cost', cost]].forEach(([route, eq], ri) => {
+      const q = boqFor(b, t.name, route);
+      const it = add(q.install, q.tax);
+      const base = b.contingencyOn === 'all' ? add(eq, it) : it;
+      const cont = [lo(base) * q.cp, hi(base) * q.cp];
+      const all = add(add(eq, it), cont);
+      const last = ti === P.tiers.length - 1 && ri === 1;
+      report.push({ tier: t.name, route, allIn: money(all) });
+      const R = (v, o = {}) => p(r(money(v), { size: o.size || 16, bold: o.bold, color: o.color || T.muted }), { align: AlignmentType.RIGHT });
+      srows.push(new TableRow({ cantSplit: true, children: [
+        cell([p(r(ri === 0 ? t.name : '', { size: 19, bold: true })), p(r(route === 'experience' ? 'Optimised for Experience' : 'Optimised for Cost', { size: 15, color: T.muted }))], cs[0], { last, pt: 55, pb: 55 }),
+        cell([R(eq)], cs[1], { last, pt: 55, pb: 55 }), cell([R(it)], cs[2], { last, pt: 55, pb: 55 }), cell([R(cont)], cs[3], { last, pt: 55, pb: 55 }),
+        cell([R(all, { size: 18, bold: true, color: T.accent })], cs[4], { last, pt: 55, pb: 55 }),
+      ] }));
+    });
+  });
+  kids.push(label('All-in totals'), table(cs, srows));
+  const notes = [b.equipmentNote, `Tax ${b.taxPct || 0}% on taxable lines; contingency ${b.contingencyPct || 0}% on ${b.contingencyOn === 'all' ? 'the whole budget' : 'installation and tax'}.`, b.note].filter(Boolean);
+  notes.forEach(n => kids.push(p(r(n, { color: T.dim, size: 16, italics: true }), { before: 80 })));
+}
 
 const doc = new Document({
   background: { color: T.bg }, title: P.title,

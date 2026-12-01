@@ -206,7 +206,7 @@ def inverted_projector_on_pole(prefix, lens_xyz, body_whd, lens_local_xz, ceilin
     W, H, D = body_whd; lx, lz = lens_local_xz
     # rotate 180 deg about Y: local x flips, local z flips; front stays +Y
     P = empty(prefix + "Projector", (lens_xyz[0] + lx, lens_xyz[1] - D / 2 - 0.012, lens_xyz[2] + lz), coll, (0, math.pi, 0))
-    box(prefix + "Proj_Body", -W / 2, W / 2, -D / 2, D / 2, 0.01, H, mats["body"], coll, 0.014, P)
+    box(prefix + "Proj_Body", -W / 2, W / 2, -D / 2, D / 2, 0.0, H, mats["body"], coll, 0.014, P)
     box(prefix + "Proj_FrontBand", -W / 2 + 0.006, W / 2 - 0.006, D / 2 - 0.004, D / 2 + 0.002, 0.02, H - 0.008, mats["front"], coll, 0.008, P)
     cylinder(prefix + "Proj_Lens", 0.03, 0.02, (lx, D / 2 + 0.008, lz), mats["front"], coll, "Y", P)
     cylinder(prefix + "Proj_LensGlass", 0.026, 0.004, (lx, D / 2 + 0.018, lz), mats["glass"], coll, "Y", P)
@@ -234,6 +234,8 @@ def remap_materials(coll, mapping, uv=True):
     for o in coll.all_objects:
         if o.type != "MESH": continue
         hit = False
+        if any(s.material and s.material.name in mapping for s in o.material_slots) and o.data.users > 1:
+            o.data = o.data.copy()   # duplicates share mesh data: copy first or the original changes too
         for s in o.material_slots:
             if s.material and s.material.name in mapping:
                 s.material = mapping[s.material.name]; hit = True

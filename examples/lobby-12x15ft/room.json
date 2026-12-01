@@ -1,19 +1,284 @@
 {
-  "_comment": "Room shell for ht_blender.build_room(). Metres; x west->east, y south->north, screen on the north wall. South side is an open railing over a stairwell.",
-  "length": 4.572,
-  "width": 3.658,
-  "height": 3.048,
-  "wall_t": 0.15,
-  "cove": { "band": 0.45, "drop": 0.30 },
-  "open_sides": ["S"],
-  "openings": [
-    { "wall": "W", "from": 2.75, "to": 3.658, "z0": 0.0, "z1": 3.0, "_what": "up-staircase opening (curtain 2)" },
-    { "wall": "W", "from": 0.98, "to": 1.83, "z0": 0.0, "z1": 2.13, "_what": "door B" },
-    { "wall": "W", "from": 1.92, "to": 2.70, "z0": 0.0, "z1": 2.13, "_what": "door A" },
-    { "wall": "E", "from": 1.12, "to": 1.94, "z0": 0.0, "z1": 2.13, "_what": "bedroom door C" },
-    { "wall": "E", "from": 0.12, "to": 0.82, "z0": 0.0, "z1": 2.13, "_what": "narrow door D" }
+ "_comment": "Room shell for ht_blender.build_room(). Metres; x west->east, y south->north, screen on the north wall. South side is an open railing over a stairwell.",
+ "length": 4.572,
+ "width": 3.658,
+ "height": 3.048,
+ "wall_t": 0.15,
+ "cove": {
+  "band": 0.45,
+  "drop": 0.3
+ },
+ "open_sides": [
+  "S"
+ ],
+ "openings": [
+  {
+   "wall": "W",
+   "from": 2.75,
+   "to": 3.658,
+   "z0": 0.0,
+   "z1": 3.0,
+   "_what": "up-staircase opening (curtain 2)"
+  },
+  {
+   "wall": "W",
+   "from": 0.98,
+   "to": 1.83,
+   "z0": 0.0,
+   "z1": 2.13,
+   "_what": "door B"
+  },
+  {
+   "wall": "W",
+   "from": 1.92,
+   "to": 2.7,
+   "z0": 0.0,
+   "z1": 2.13,
+   "_what": "door A"
+  },
+  {
+   "wall": "E",
+   "from": 1.12,
+   "to": 1.94,
+   "z0": 0.0,
+   "z1": 2.13,
+   "_what": "bedroom door C"
+  },
+  {
+   "wall": "E",
+   "from": 0.12,
+   "to": 0.82,
+   "z0": 0.0,
+   "z1": 2.13,
+   "_what": "narrow door D"
+  }
+ ],
+ "listener": [
+  2.45,
+  1.0,
+  1.1
+ ],
+ "screen": {
+  "diag_in": 100,
+  "bottom_z": 0.85,
+  "centre_x": 2.56
+ },
+ "seats": {
+  "middle": [
+   2.45,
+   1.0
   ],
-  "listener": [2.45, 1.0, 1.1],
-  "screen": { "diag_in": 100, "bottom_z": 0.85, "centre_x": 2.56 },
-  "seats": { "middle": [2.45, 1.0], "east": [3.3, 1.0], "corner": [1.45, 1.0], "return": [1.45, 1.9] }
+  "east": [
+   3.3,
+   1.0
+  ],
+  "corner": [
+   1.45,
+   1.0
+  ],
+  "return": [
+   1.45,
+   1.9
+  ]
+ },
+ "layout": {
+  "_comment": "Top Tier, Optimised for Experience (5.1.4 speaker system, UST projector). Positions are the worked example's; edit for your room.",
+  "screen": {
+   "centre_x": 2.56,
+   "diag_in": 100,
+   "aspect": "16:9",
+   "wall": "N"
+  },
+  "listener": [
+   2.45,
+   1.0,
+   1.1
+  ],
+  "seats": {
+   "middle": [
+    2.45,
+    1.0
+   ],
+   "east": [
+    3.3,
+    1.0
+   ],
+   "corner": [
+    1.45,
+    1.0
+   ],
+   "return": [
+    1.45,
+    1.9
+   ]
+  },
+  "furniture": [
+   {
+    "name": "sofa",
+    "x0": 1.1,
+    "x1": 3.75,
+    "y0": 0.55,
+    "y1": 1.45
+   },
+   {
+    "name": "chaise",
+    "x0": 1.1,
+    "x1": 1.85,
+    "y0": 1.45,
+    "y1": 2.25
+   },
+   {
+    "name": "TV console",
+    "x0": 1.36,
+    "x1": 3.76,
+    "y0": 3.18,
+    "y1": 3.658
+   },
+   {
+    "name": "coffee table",
+    "x0": 2.05,
+    "x1": 2.95,
+    "y0": 1.75,
+    "y1": 2.25
+   }
+  ],
+  "obstacles": [
+   {
+    "name": "stair (down)",
+    "x0": 0.0,
+    "x1": 4.572,
+    "y0": -0.6,
+    "y1": 0.0
+   }
+  ],
+  "curtains": [
+   {
+    "name": "curtain 1 (railing)",
+    "points": [
+     [
+      0.05,
+      0.05
+     ],
+     [
+      4.52,
+      0.05
+     ]
+    ]
+   },
+   {
+    "name": "curtain 2 (up-stair)",
+    "points": [
+     [
+      0.05,
+      2.75
+     ],
+     [
+      0.05,
+      3.6
+     ]
+    ]
+   }
+  ],
+  "speakers": [
+   {
+    "name": "L",
+    "pos": [
+     1.25,
+     3.49,
+     1.08
+    ],
+    "mount": "wall"
+   },
+   {
+    "name": "C",
+    "pos": [
+     2.56,
+     3.55,
+     0.62
+    ],
+    "mount": "wall"
+   },
+   {
+    "name": "R",
+    "pos": [
+     3.87,
+     3.49,
+     1.08
+    ],
+    "mount": "wall"
+   },
+   {
+    "name": "SL",
+    "pos": [
+     1.03,
+     0.345,
+     1.1
+    ],
+    "mount": "stand"
+   },
+   {
+    "name": "SR",
+    "pos": [
+     3.87,
+     0.345,
+     1.1
+    ],
+    "mount": "stand"
+   },
+   {
+    "name": "SW",
+    "pos": [
+     4.15,
+     3.3,
+     0.25
+    ],
+    "mount": "floor",
+    "aim": false
+   },
+   {
+    "name": "TF L",
+    "pos": [
+     1.3,
+     2.9,
+     3.048
+    ],
+    "mount": "ceiling"
+   },
+   {
+    "name": "TF R",
+    "pos": [
+     3.82,
+     2.9,
+     3.048
+    ],
+    "mount": "ceiling"
+   },
+   {
+    "name": "TR L",
+    "pos": [
+     1.3,
+     0.28,
+     2.748
+    ],
+    "mount": "ceiling"
+   },
+   {
+    "name": "TR R",
+    "pos": [
+     3.82,
+     0.28,
+     2.748
+    ],
+    "mount": "ceiling"
+   }
+  ],
+  "projector": {
+   "lens": [
+    2.56,
+    3.35,
+    0.62
+   ],
+   "type": "ust"
+  }
+ }
 }

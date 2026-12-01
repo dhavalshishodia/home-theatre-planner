@@ -60,3 +60,19 @@ Each one is a check to run on every project.
     timer queue and poll.
 22. **Sandbox network.** BlendKit API calls may fail from the agent's sandbox; run
     them inside Blender on the person's machine.
+23. **Symmetric shift assumption.** Lens shift is often asymmetric (e.g. +10% up,
+    0% down on a fixed-offset projector). Give `av_calc.py offset` the real range
+    (`--range MIN MAX` or `--shift-up/--shift-down`), not +/- one number.
+24. **Elevation past overhead.** Height speakers behind the listener have elevations
+    above 90 deg in Dolby's convention (0 = front, 90 = overhead, 180 = behind).
+    A "45 deg" top-rear means 135 deg; `av_calc.py speakers` reports both.
+25. **Amplifier sized by room area only.** An 86 dB speaker at 2.7 m needs over
+    1 kW for 105 dB reference peaks (with 3 dB headroom); at 95 dB it needs ~115 W. Run
+    `av_calc.py spl` with the real sensitivity and listening level.
+26. **EQ boosting a null.** A deep, narrow bass dip at one seat is a cancellation;
+    boosting it wastes power. Move the sub or seat, or add a second sub.
+27. **HDMI port mismatch.** Many TVs have only two full-bandwidth HDMI 2.1 ports,
+    and one may be the eARC port. Plan which source goes where before buying an AVR.
+28. **Shared mesh data on duplicates.** `duplicate_tree` shares mesh data, so
+    swapping a material on a copy also changes the original. `remap_materials`
+    now copies the mesh first; do the same in any hand-written swap.

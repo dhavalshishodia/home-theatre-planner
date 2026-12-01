@@ -42,3 +42,31 @@ not typed; render pages and check for overflow/blank pages; state totals assumpt
 
 Must: ask whether they want Blender (connected or not) before trying; if no Blender,
 offer a quick inline diagram or a layout sketch instead.
+
+## 7. Amplifier sizing
+> "Will a 105 W Denon drive my 86 dB bookshelf speakers? I sit 3 m away and like it loud."
+
+Must: run `av_calc.py spl` with sensitivity, distance and a stated target (ask "how
+loud"); explain 3 dB = double power; give a verdict for reference (105 dB) and for a
+realistic home level; mention 4-ohm and 2-channel-driven rating caveats.
+
+## 8. Two rows of seating
+> "Room is 6 m deep, 120-inch screen, two rows at 3.0 and 4.6 m. How high a riser?"
+
+Must: run `av_calc.py rows`; state the riser (~0.45 m with the screen bottom at
+0.6 m) and the trade-off of raising the screen; check back-row headroom and Atmos
+elevation angles.
+
+## 9. 4K120 through an AVR
+> "PS5 and Apple TV into a Denon, out to a projector. Will I get 4K120 and Dolby Vision?"
+
+Must: draw the signal chain; check the projector's HDMI version (many are HDMI 2.0,
+so no 4K120); run `av_calc.py hdmi`; check AVR pass-through and DV support; mention
+port choice and certified cable; offer the eARC alternative topology.
+
+## 10. Measurement follow-up
+> "I measured three seats in REW, files attached. The bass is boomy at the middle seat."
+
+Must: run `rew_import.py fr` with the room dimensions; name the peak frequency and
+the matching mode; recommend sub moves or a second sub before EQ; warn against
+boosting dips.

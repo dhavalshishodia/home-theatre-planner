@@ -60,3 +60,9 @@ Tools: a Blender MCP server (execute Python, scene info, viewport "look") plus
 - Print world bounding boxes (`world_bbox`) rather than trusting `location` -
   objects built from absolute vertex coords have their origin at 0.
 - Recompute and report the numbers (angles, distances, offsets) after moving things.
+
+The helpers were live-tested on Blender 5.2.3 (macOS, Apple silicon): room
+with boolean openings, screen, aimed speakers, inverted projector on a drop pole
+(lens lands exactly at the requested height), beam, variant duplicate with
+material remap, film frame, level camera, Cycles queue render, BlendKit search
+and download.

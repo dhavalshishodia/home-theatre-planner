@@ -73,3 +73,21 @@ Three variants side by side (A/B/C at x = 0/9/18 m) with the same furniture and
 finishes from BlendKit; three level cameras per variant; evening lighting with a
 film frame on the screen; Cycles 512 samples via the render queue (~90 s/frame on
 an Apple M-series GPU). Renders in `examples/lobby-12x15ft/renders/`.
+
+## 8. Plans, budget and checks (skill v2)
+- `examples/lobby-12x15ft/plans/` - floor plan and reflected ceiling plan drawn from
+  `room.json` (Top Tier speaker system: L/C/R on the wall, rears on stands, four
+  height speakers, sub in the north-east corner, UST on the console).
+- The proposal now ends with a bill of quantities and all-in totals per tier
+  (illustrative installation rates, 18% tax on services, 10% contingency).
+- Regression tests in `tests/` pin this room's numbers: 100" = 2.214 x 1.245 m,
+  44.7 deg at 2.69 m, TK710 needs 108.4% offset (window 2.158-2.282 m), Horizon 20
+  needs 118.4% on a drop pole, flush ceiling mount fails, modes 37.5/46.9/56.3 Hz,
+  RT60 0.38 s at 500 Hz.
+- Amplifier check for the Top Tier: Polk MXT15 (86 dB at 2.83 V/1 m) at 2.7 m
+  reach ~98 dB peaks on the AVR's 105 W (8 ohm, 2 ch driven) rating - fine for living-room levels,
+  not full reference. `av_calc.py spl --sens 86 --distance 2.7 --target 95 --amp-w 105`.
+  That is ~1.4 dB short of RP22 Level 1's 99 dB screen-speaker minimum
+  (`av_calc.py rp22 --level 1 --spl-screen 97.6 --speakers 9`) - an honest
+  "near Level 1" room; higher-sensitivity LCRs would close the gap.
+
