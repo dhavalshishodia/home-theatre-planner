@@ -7,6 +7,11 @@ proposal document.
 
 ![Tier 1 render](examples/lobby-12x15ft/renders/tier1_se_corner.png)
 
+> **Want a layout drafted for you?** [Home Theatre Planner Pro](https://www.agensi.io/r/DHAVALSHISHODIA?to=/skills/home-theatre-planner-pro-room-layouts-and-client-kit)
+> turns a short brief into a complete first-pass design, handles L-shaped and
+> open-plan rooms, and ships eight worked rooms with plans and renders.
+> One-off $19. [See what's included ↓](#pro-version)
+
 ## What it does
 - **Intake**: asks about the room, use, light, budget tiers, delivery route, and
   whether you want Blender renders and documents.
@@ -89,6 +94,31 @@ See [`references/worked-example.md`](references/worked-example.md) and
 
 Prices in the example are Indian rupees as of December 2026 and are illustrative
 only.
+
+## Pro version
+This free skill checks and documents a design. **Pro drafts the design for you**,
+so you start from a sound layout instead of a blank room.
+
+[![Eight Pro library rooms rendered in Blender](docs/pro-library-preview.jpg)](https://www.agensi.io/r/DHAVALSHISHODIA?to=/skills/home-theatre-planner-pro-room-layouts-and-client-kit)
+
+- **Brief in, layout out.** Give the room size, seats, display and speaker
+  format. One command returns the screen size for an immersive ~40° view, seat
+  rows and riser height, every speaker placed at Dolby angles, sub positions,
+  room modes, reverberation time, and dimensioned floor and ceiling plans.
+- **Real rooms, not just boxes.** Describe L-shaped, angled, alcoved or
+  open-plan rooms with an outline and mark the cinema area. Pro checks it fits,
+  works out which sides are real walls, moves open-side speakers onto stands
+  and flags the bass and sound-spill trade-offs.
+- **Eight worked rooms to start from.** Bedroom den, daylight living room,
+  apartment media room, two dedicated rooms, a low-ceiling basement, a long
+  narrow room and an L-shaped open-plan space - each with its layout, plans,
+  photoreal renders and the watch-outs to discuss. Copy the nearest one, enter
+  your dimensions, regenerate.
+- **Client-ready kit.** Intake form, proposal and bill-of-quantities templates,
+  and a handover checklist.
+- **Everything in the free skill**, plus a licence to use it on client projects.
+
+**[Get Pro for $19 on Agensi →](https://www.agensi.io/r/DHAVALSHISHODIA?to=/skills/home-theatre-planner-pro-room-layouts-and-client-kit)**
 
 ## Sources for the design rules
 Dolby's setup and Atmos speaker guides, the CEDIA/CTA-RP22 Immersive Audio
